@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orazo — Speak it. See it.</title>
+<meta name="description" content="Turn spoken explanations into live charts and diagrams. Try a correction in your browser or download Orazo for Windows.">
+<meta property="og:image" content="https://mohamedmafaz.github.io/Orazo/cover.png">
+<meta name="theme-color" content="#090d38"><link rel="stylesheet" href="style.css">
+</head><body>
+<header class="wrap"><a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M3 15v5m7-12v18m7-23v28m7-21v14m7-10v6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Orazo</a><nav><a href="#watch">Demo</a><a href="#results">Benchmarks</a><a href="https://github.com/MohamedMafaz/Orazo">GitHub ↗</a></nav></header>
+<main id="top"><section class="wrap hero"><div class="copy">
+<div class="label"><span class="dot"></span> WINDOWS X64 &nbsp; / &nbsp; VERSION 1.0</div>
+<h1>Speak it.<br><em>See it.</em></h1>
+<p>Turn your voice into charts and diagrams. Correct a number out loud and the chart changes while you keep talking.</p>
+<div class="actions"><a class="cta" href="#download">Get Orazo <span>↓</span></a><a href="#watch">▶ &nbsp;Watch 25s</a></div>
+</div>
+<div class="demo"><div class="topline"><b>Monthly users</b><small>INTERACTIVE EXAMPLE</small></div>
+<div class="chart"><svg id="graph" viewBox="0 0 480 231" role="img" aria-label="Monthly users"></svg></div>
+<div class="transcript"><span id="step"></span><q id="words" aria-live="polite"></q></div>
+<div class="row"><button id="next">Correct March →</button><button id="reset" aria-label="Reset chart">↺ Reset</button></div>
+<small class="note">Sample text runs through Orazo’s parser. No microphone access.</small></div></section>
+<section class="paper" id="watch"><div class="wrap"><div class="label">01 &nbsp; / &nbsp; THE WINDOWS APP</div>
+<h2>Watch March change<br>from 70 to 80.</h2><p>The desktop app processes a prerecorded English sample offline. Listen for the correction, then watch April join the chart.</p>
+<video controls playsinline preload="metadata" poster="replay.jpg" src="replay.mp4"><track kind="captions" src="replay.vtt" srclang="en" label="English"></video>
+<div class="below"><a href="presentation.mp4">Full presentation · 2:04 ↗</a><a href="https://devpost.com/software/orazo">Project story ↗</a></div>
+<div class="scenarios"><article><div class="label">IN A CLASSROOM</div><h3>Ask “what if?”</h3><p>Give the class a $75 budget. Change March spending from $70 to $80 and ask students to explain why the balance changed sign.</p><a href="https://github.com/MohamedMafaz/Orazo/blob/main/examples/Budget.md">Try the lesson ↗</a></article><article><div class="label">AT A PUBLIC MEETING</div><h3>Keep a count in view.</h3><p>Compare three bus stops on screen. When someone corrects a passenger count, everyone can see which stop changed.</p><a href="transit.html">Try the transit example →</a></article></div>
+</div></section>
+<section class="wrap results" id="results"><div class="label">02 &nbsp; / &nbsp; BENCHMARKS</div><h2>One recording, two speech modes.</h2>
+<p>Median time to transcribe a 20-second file across three runs on an Intel Core i5-1155G7. These times include startup and do not measure live microphone delay.</p>
+<div class="stats"><div><strong>3.20s</strong>Vosk alone</div><div><strong>7.85s</strong>Vosk + Whisper Base</div><div><strong>19 / 19</strong>Board tests passed</div></div>
+<p>Check numbers before presenting. The parser lost a minus sign in one synthetic budget test. Live accuracy in noisy classrooms is still unmeasured.</p><a href="https://github.com/MohamedMafaz/Orazo/tree/main/benchmarks">Review the test method and raw results ↗</a>
+</section>
+<section id="download"><div class="wrap"><div class="label">03 &nbsp; / &nbsp; WINDOWS 10 OR 11 • X64</div><h2>Try it on your PC.</h2>
+<p>Extract the entire ZIP, open <b>Orazo.exe</b> and choose <b>Sample talk</b> or <b>Start mic</b>. The English models are included. Offline speech needs no account or API key.</p>
+<a class="cta" href="https://github.com/MohamedMafaz/Orazo/releases/download/v1.0.0/Orazo-Windows-x64.zip">Download ZIP · 210 MiB ↓</a>
+<p class="fine">Unsigned prototype. Requires WebView2 and .NET Framework 4.8. Web image search is optional and uses the internet. <a href="https://github.com/MohamedMafaz/Orazo/releases/tag/v1.0.0">Release notes and SHA-256 ↗</a></p></div></section></main>
+<footer class="wrap">Orazo · Mohamed Mafaz P R <a href="https://github.com/MohamedMafaz/Orazo/issues">Report an issue ↗</a></footer>
+<script src="board.js"></script><script src="demo.js"></script></body></html>
