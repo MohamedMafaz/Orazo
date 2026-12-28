@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orazo | Transit meeting</title>
+<style>body{max-width:760px;margin:6vh auto;padding:0 6%;background:#080d46;color:white;font:19px/1.5 system-ui}h1{font-size:clamp(32px,6vw,52px);line-height:1.1}strong{color:#67f7d5}button{font:inherit;background:#67f7d5;color:#080d46;border:0;padding:12px 18px;border-radius:10px;margin:5px;cursor:pointer}button:focus{outline:4px solid orange}li{margin:14px 0}i{display:block;background:#67f7d5;height:15px;border-radius:5px}small{display:block;margin:20px 0}ul{list-style:none;padding:0}</style>
+<strong>ORAZO &nbsp; / &nbsp; TRANSIT MEETING</strong><h1>How many riders are waiting at each stop?</h1>
+<p>Try a public meeting where residents can follow both the spoken report and the displayed numbers. The counts are fictional.</p>
+<section aria-live="polite"><p id="words"></p><ul id="plot"></ul></section>
+<button id="edit">Replay the correction</button><button id="reset">Start over</button>
+<small>Scripted transcripts run through the Windows board parser. This example uses a separate accessible HTML view and no microphone. Verify every count with the speaker before making decisions. This is not a full captioning service.</small>
+<script src="../windows/board.js"></script><script>
+let board
+function show(phrase){
+ board.parse(phrase)
+ document.getElementById('words').textContent='“'+phrase+'”'
+ const list=document.getElementById('plot')
+ list.replaceChildren()
+ for(const point of board.current.chart.points){
+ const row=document.createElement('li'), bar=document.createElement('i')
+ row.textContent=point.label+' — '+point.value+' people'
+ bar.style.width=point.value+'%'
+ row.append(bar)
+ list.append(row)
+ }
+}
+function begin(){board=new OrazoBoard.Board();show('Central forty people, Market fifty five people, Riverside seventy people')}
+document.getElementById('reset').onclick=begin
+document.getElementById('edit').onclick=()=>show('Actually correct Riverside from seventy to eighty')
+begin()
+</script></html>

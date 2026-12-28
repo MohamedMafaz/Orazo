@@ -26,3 +26,5 @@ Run `node windows/tests.cjs` and `node windows/speech-tests.cjs`. The suites use
 
 - [Spoken chart syntax and a four-command example](examples/Language.md)
 - [Monthly spending lesson, test cases and known limitations](examples/Budget.md)
+- [Transit meeting exercise](examples/transit.html) — download the repository and open this file locally. Replay the correction with the keyboard or mouse. The live region announces the updated fictional passenger counts. This AI-assisted example uses the existing parser with a new HTML view.
+- [Education pitch deck](Orazo-Pitch.pdf)
