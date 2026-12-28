@@ -21,3 +21,8 @@ Run `node windows/tests.cjs` and `node windows/speech-tests.cjs`. The suites use
 [Devpost project](https://devpost.com/software/orazo)
 
 
+
+## Try the interpreter
+
+- [Spoken chart syntax and a four-command example](examples/Language.md)
+- [Monthly spending lesson, test cases and known limitations](examples/Budget.md)
