@@ -1,0 +1,6 @@
+3926 replay-start
+12109 points:undefined
+15620 points:[{"label":"January","value":40},{"label":"February","value":55},{"label":"March","value":70}]
+21239 points:[{"label":"January","value":40},{"label":"February","value":55},{"label":"March","value":80}]
+24887 points:[{"label":"January","value":40},{"label":"February","value":55},{"label":"March","value":80},{"label":"April","value":95}]
+24921 replay-done

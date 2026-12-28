@@ -95,6 +95,7 @@ if($WebViewDir){
 }
 Copy-Item app\dist\*.js,windows\live.js,windows\dictation.js,windows\pcm.js,windows\microphone.js,windows\board.js,windows\controls.css,windows\visuals.js,windows\icons.js,windows\brands.js,windows\Lucide-LICENSE.txt,windows\Brands-LICENSE.md $ui -Force
 
+Copy-Item windows\sample.wav "$ui\luna-edit-talk.wav" -Force
 Copy-Item windows\photos.js,windows\albums.js,windows\posters.js,windows\posters.css,windows\icon-styles.css,windows\scenes.js,windows\scenes.css $ui -Force
 $html=Get-Content app\dist\index.html -Raw -Encoding UTF8
 $panel=Get-Content windows\controls.html -Raw -Encoding UTF8
@@ -106,3 +107,4 @@ Copy-Item app\src-tauri\icons\icon.ico "$dest\Orazo.ico" -Force
 & "$fx\csc.exe" /nologo /optimize+ /win32icon:app\src-tauri\icons\icon.ico /target:winexe /platform:x64 /out:build\windows\Orazo.exe /r:System.Web.Extensions.dll /r:System.Net.Http.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:build\windows\Microsoft.Web.WebView2.Core.dll /r:build\windows\Microsoft.Web.WebView2.WinForms.dll /r:build\windows\sherpa-onnx.dll windows\Orazo.cs windows\Speech.cs windows\Whisper.cs
 if($LASTEXITCODE){throw 'Orazo compilation failed'}
 Write-Output "$dest\Orazo.exe"
+

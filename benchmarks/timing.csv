@@ -1,0 +1,7 @@
+"run","mode","code","seconds"
+"1","--transcribe","0","2.79"
+"1","--transcribe-whisper","0","7.845"
+"2","--transcribe","0","8.448"
+"2","--transcribe-whisper","0","14.671"
+"3","--transcribe","0","3.196"
+"3","--transcribe-whisper","0","5.776"

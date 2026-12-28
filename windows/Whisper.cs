@@ -113,7 +113,7 @@ sealed class Whisper : IDisposable {
             s.SetOption("max_context_tokens",Tamil?"-1":"320");
             s.AcceptWaveform(16000,segment);
             recognizer.Decode(s);
-            string result=s.Result.Text.Trim().TrimEnd('/').Trim();
+            string result=System.Text.RegularExpressions.Regex.Replace(s.Result.Text, @"(?:\s*//)+\s*$", "").Trim().TrimEnd('/').Trim();
             if(missing && (result.Length<2 || (!Tamil && result.Split(' ').Length>2+(last-first)/2000) ||
                 System.Text.RegularExpressions.Regex.IsMatch(result,@"^(thank you|thanks|you|the|thank you for watching|subscribe)[.!?]*$",System.Text.RegularExpressions.RegexOptions.IgnoreCase)))return "";
             return result.Length==0||result.StartsWith("[")||result.StartsWith("(")||Repeating(result,draft)?draft:result;
@@ -169,3 +169,4 @@ sealed class Whisper : IDisposable {
         });
     }
 }
+

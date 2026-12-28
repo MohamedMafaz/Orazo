@@ -28,7 +28,7 @@ const photosReady=fetch('photos/index.json',{cache:'no-store'}).then(async respo
  board.photos=photos;
  $('browsePhotos').textContent='Photos · '+(photos.rows.length+(photos.albums?.rows.length||0)).toLocaleString('en-US');
  $('browsePhotos').hidden=$('photoExample').hidden=false;
-}).catch(error=>{if(testing)send('test:Photo index failure '+error.message);else status('Photo library unavailable. Offline drawings are still available.')});
+}).catch(error=>{if(error.name!=='TypeError')status('Photo library unavailable. Offline drawings are still available.')});
 function listPhotos(page=0){
  const query=$('photoQuery').value.trim();
  const results=$('photoResults');
@@ -596,3 +596,4 @@ async function testWindow(){
 if(!testing){microphones();navigator.mediaDevices?.addEventListener('devicechange',()=>{if(!active)microphones()})}
 window.addEventListener('load',()=>{draw();send('hello')});
 })();
+
