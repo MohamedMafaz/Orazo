@@ -1,0 +1,63 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F 3 0 R /B 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2573 >>
+stream
+0.035 0.06 0.25 rg 0 0 612 792 re f
+1 1 1 rg BT /B 46 Tf 42 715 Td (Orazo) Tj ET
+0.26 0.95 0.81 rg BT /F 17 Tf 43 683 Td (Speak it. See it.) Tj ET
+0.26 0.95 0.81 rg BT /B 11 Tf 337 727 Td (EVERYDAY LIFE AND LEARNING) Tj ET
+1 1 1 rg BT /F 12 Tf 337 705 Td (Solo builder   /   Mohamed Mafaz P R) Tj ET
+0.26 0.95 0.81 rg BT /B 18 Tf 43 625 Td (A question worth pausing for) Tj ET
+1 1 1 rg BT /F 12.3 Tf 43 602 Td (A teacher shows a chart. A student asks what happens if March rises by ten.) Tj ET
+1 1 1 rg BT /F 12.3 Tf 43 585 Td (Preparing a new slide breaks the discussion. Orazo lets the teacher change) Tj ET
+1 1 1 rg BT /F 12.3 Tf 43 568 Td (the value aloud while the class predicts the result.) Tj ET
+0.26 0.95 0.81 rg BT /B 18 Tf 43 514 Td (Who needs it) Tj ET
+1 1 1 rg BT /F 12.3 Tf 43 491 Td (Start with teachers who have a Windows PC and unreliable internet. UNESCO) Tj ET
+1 1 1 rg BT /F 12.3 Tf 43 474 Td (reported that only 40% of primary schools worldwide were online in 2023.) Tj ET
+1 1 1 rg BT /F 12.3 Tf 43 457 Td (That shows a connectivity gap. Willingness to pay still needs testing.) Tj ET
+0.26 0.95 0.81 rg BT /B 18 Tf 43 403 Td (What changes) Tj ET
+1 1 1 rg BT /F 12.3 Tf 43 380 Td (A whiteboard requires redrawing. A spreadsheet needs manual edits. Orazo) Tj ET
+1 1 1 rg BT /F 12.3 Tf 43 363 Td (uses Vosk and Whisper locally after setup. It preserves the other data points) Tj ET
+1 1 1 rg BT /F 12.3 Tf 43 346 Td (as the teacher corrects a value or asks for a different chart.) Tj ET
+0.26 0.95 0.81 rg BT /B 18 Tf 43 292 Td (How it could pay for itself) Tj ET
+1 1 1 rg BT /F 12.3 Tf 43 269 Td (Keep the core app free. Test paid setup, training and support for schools.) Tj ET
+1 1 1 rg BT /F 12.3 Tf 43 252 Td (Local speech processing avoids a recurring cloud fee for each lesson. Track) Tj ET
+1 1 1 rg BT /F 12.3 Tf 43 235 Td (support hours per school before setting a price.) Tj ET
+0.26 0.95 0.81 rg BT /B 18 Tf 43 181 Td (A three-month pilot) Tj ET
+1 1 1 rg BT /F 12.3 Tf 43 158 Td (Month 1    Interview five teachers and time a chart correction in their usual tool.) Tj ET
+1 1 1 rg BT /F 12.3 Tf 43 141 Td (Month 2    Try the same lesson with Orazo. Record errors and time to correction.) Tj ET
+1 1 1 rg BT /F 12.3 Tf 43 124 Td (Month 3    Compare student explanations and ask schools about paid support.) Tj ET
+1 0.65 0.17 rg 43 83 525 2 re f
+1 1 1 rg BT /F 10 Tf 43 60 Td (Source   /   UNESCO, 2023 Global Education Monitoring Report) Tj ET
+0.26 0.95 0.81 rg BT /F 10 Tf 43 43 Td (https://gem-report-2023.unesco.org/technology-in-education/) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000260 00000 n 
+0000000394 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3018
+%%EOF
