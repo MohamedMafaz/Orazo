@@ -1,0 +1,59 @@
+/* Offline type cards. All ornaments are CSS, with no linked assets or fonts. */
+#board.has-poster>.tile{visibility:hidden}
+.typeframe{
+  position:absolute;inset:0;overflow:hidden;isolation:isolate;z-index:2;
+  container-type:size;pointer-events:none;background:var(--base);color:var(--fg);
+  animation:typeFade .34s ease-out both;
+}
+.typeframe.ink{--base:#092721;--fg:#ecfff6;--accent:#85ffd4;--font:750 1em/1.07 "Segoe UI",sans-serif;
+ background:radial-gradient(ellipse at 88% 115%,#145c4f,transparent 53%),var(--base)}
+.typeframe.signal{--base:#ffdf5c;--fg:#17170e;--accent:#8d2200;--font:900 1em/1.03 "Arial Black","Segoe UI",sans-serif;
+ background:repeating-linear-gradient(115deg,transparent 0 1.45vw,#c5680a13 1.45vw calc(1.45vw + 1px)),var(--base)}
+.typeframe.paper{--base:#fff3de;--fg:#2e221e;--accent:#aa351f;--font:500 1em/1.12 Georgia,serif;
+ background:radial-gradient(#75472520 .75px,transparent .9px) 0 0/8px 8px,var(--base)}
+.typeframe.indigo{--base:#211654;--fg:#f8f2ff;--accent:#ffb9df;--font:italic bold 1em/1.1 Georgia,serif;
+ background:radial-gradient(at 0 0,#513c9a,transparent 60%),radial-gradient(at 100% 100%,#732c6f,transparent 65%),var(--base)}
+.typeframe.studio{--base:#131a23;--fg:#f7f8ff;--accent:#b9fb53;--font:700 1em/1.13 Consolas,monospace;
+ background:linear-gradient(#92b5dd0c 1px,transparent 1px),linear-gradient(90deg,#92b5dd0c 1px,transparent 1px),var(--base);
+ background-size:3.5vw 3.5vw}
+.typebox{position:absolute;inset:14% 9%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.typeline{width:100%;text-align:center;font:var(--font);letter-spacing:-.037em;overflow-wrap:anywhere;
+ text-wrap:balance;white-space:pre-wrap;animation:typeRise .55s cubic-bezier(.19,.83,.22,1) both}
+.typeline span{color:var(--accent);animation:typeEmphasis .55s .18s ease-out backwards}
+.typeframe::before,.typeframe::after,.typebox::before,.typebox::after{position:absolute;box-sizing:border-box}
+.typeframe.center::before,.typeframe.center::after{content:"";height:1cqh;width:8cqw;left:46%;top:8%;background:var(--accent);border-radius:3cqh}
+.typeframe.center::after{top:auto;bottom:8%}
+.typeframe.spine::before{content:"";inset:12% auto 12% 7%;width:1.3cqw;background:var(--accent);transform-origin:top;animation:typeGrow .55s ease-out}
+.spine .typebox{inset:14% 8% 14% 12%}
+:is(.spine,.quotation,.rule,.margin,.folio) .typeline{text-align:start}
+.quotation .typebox{inset:17% 12% 14% 19%}
+.quotation::before,.quotation::after{font:bold 28cqh/1 Georgia;color:var(--accent);content:"\201C";top:7%;left:5%}
+.quotation::after{content:"\201D";inset:auto 4% -8% auto}
+.plaque .typebox{inset:18% 13%}
+.plaque::before{content:"";inset:9% 7%;border:.55cqh solid var(--fg);box-shadow:1cqw 1cqw 0 var(--accent);transform:rotate(-1deg)}
+.plaque .typeline{rotate:-1deg}
+.rule .typebox{inset:19% 9% 12%;align-items:flex-end}
+.rule::before{content:"";inset:10% 9% auto;border-top:.65cqh solid var(--fg)}
+.rule::after{content:"";left:9%;top:10%;width:21%;height:3.6cqh;background:var(--accent)}
+.brackets::before,.brackets::after{content:"";border:1.1cqh solid var(--accent);inset:14% auto 14% 5%;width:5%;border-right:0}
+.brackets::after{left:auto;right:5%;transform:rotate(180deg)}
+.brackets .typebox{inset:16% 12%}
+.margin .typebox{inset:12% 8% 12% 26%}
+.margin::before{content:"";inset:0 auto 0 0;width:18%;background:var(--accent)}
+.margin::after{content:"";height:11cqw;width:11cqw;left:3.5%;top:50%;translate:0 -50%;border:2.6cqw solid var(--base);border-radius:50%}
+.banner::before{content:"";inset:15% -4%;background:var(--fg);transform:rotate(-3deg)}
+.banner .typebox{inset:23% 9%;color:var(--base);transform:rotate(-3deg)}
+.banner .typeline span{color:inherit;text-decoration:underline;text-underline-offset:.08em;text-decoration-thickness:.045em}
+.folio .typebox{inset:15% 12%;align-items:flex-start}
+.folio::before,.folio::after{content:"";width:13%;height:20%;inset:8% auto auto 6%;border-left:1cqh solid var(--accent);border-top:1cqh solid var(--accent)}
+.folio::after{inset:auto 6% 8% auto;transform:rotate(180deg)}
+.underline .typebox{inset:13% 10% 22%}
+.underline::after{content:"";width:58%;height:5%;inset:auto 21% 10%;border-top:1.7cqh solid var(--accent);border-radius:50%;rotate:-2deg;animation:typeStroke .65s .25s ease-out backwards;transform-origin:left}
+@container (aspect-ratio < 1.2){.quotation::before,.quotation::after{font-size:22cqw}.quotation::after{bottom:0}}
+@keyframes typeStroke{from{transform:scaleX(0)}}
+@keyframes typeGrow{from{transform:scaleY(0)}}
+@keyframes typeRise{from{opacity:0;transform:translateY(3vh) scale(.97)}}
+@keyframes typeFade{from{opacity:0}}
+@keyframes typeEmphasis{from{color:inherit}}
+@media(prefers-reduced-motion:reduce){.typeframe,.typeframe *,.typeframe::before,.typeframe::after{animation:none!important}}
+

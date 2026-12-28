@@ -1,0 +1,67 @@
+<link rel="stylesheet" href="controls.css">
+<link rel="stylesheet" href="scenes.css">
+<link rel="stylesheet" href="posters.css">
+<link rel="stylesheet" href="icon-styles.css">
+<header>
+  <strong>Orazo</strong>
+  <button id="voiceSettings">Speech</button>
+  <select id="provider" aria-label="Presentation engine"><option value="local">Offline visuals</option></select>
+  <button id="audioFile">Open audio</button><input id="audioPick" type="file" accept="audio/*" hidden>
+  <button id="browsePhotos" hidden>Photos</button>
+  <button id="images" title="Add images for this session. Name each file after its subject.">Add images</button><input id="imgPick" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  <label title="Send requested picture subjects to Wikipedia and logo names to Iconify"><input type="checkbox" id="webImages">Web images</label>
+  <label id="genChoice" hidden><input type="checkbox" id="gen">Baseten</label>
+  <i></i>
+  <button id="undo">Undo</button><button id="clear">Clear</button>
+  <select id="themeChoice" aria-label="Theme"><option value="sketch">Sketch</option><option value="slate">Slate</option></select>
+  <button id="present" title="Press Esc to return">Present &#8599;</button>
+</header>
+<section id="welcome">
+  <svg width="85" height="54" viewBox="0 0 85 54" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+    <path d="M7 24v7M19 15v24M31 6v42M43 20v15M55 12v30M67 18v19M79 24v7"/>
+  </svg>
+  <h1>Speak it. See it.</h1>
+  <p>Choose English or தமிழ் in Speech. Speak, pause and watch your words turn into visuals.</p>
+  <div><button data-example="January 40 users, February 55, March 70">Monthly growth</button>
+  <button data-example="First we record, then we transcribe, then we draw">Process diagram</button>
+  <button data-example="We wrote the backend in Python">Python logo</button>
+  <button data-example="A customer scans a code and pays by phone">Payment flow</button>
+  <button id="photoExample" data-example="Zebras live in grasslands." hidden>Zebras live in grasslands</button>
+  <button id="fixture">&#9654; Sample talk</button></div>
+</section>
+<footer>
+  <div id="readout"><span id="status" role="status">Ready</span><meter id="level" min="0" max="1" value="0" hidden aria-label="Microphone level"></meter><span id="heard"></span></div>
+  <form id="send"><button id="mic" type="button">Start mic</button>
+  <button id="dictate" type="button" title="Use Windows voice typing with Win + H. Microsoft processes your voice online.">Win + H</button>
+  <select id="device" aria-label="Microphone" title="Microphone"><option value="">Default mic</option></select>
+  <input id="speechInput" maxlength="1200" aria-label="Speech or text" placeholder="Try “Dogs run on the beach”">
+  <button type="submit">Draw &#8629;</button></form>
+</footer>
+<dialog id="photoPicker" aria-labelledby="photoHeading">
+  <div class="photoBar"><h2 id="photoHeading">Offline photos</h2><span id="photoCount"></span>
+    <button id="closePhotos" aria-label="Close offline photos">Close</button></div>
+  <input type="search" id="photoQuery" placeholder="Search for a red bus, pizza, a dog on a beach…" aria-label="Search photo captions" maxlength="100">
+  <div class="photoBar" id="photoTopics">
+    <button>All</button><button>Elephants</button><button>Beach</button><button>Pizza</button>
+    <button>Trains</button><button>City</button><button>Surfing</button><button>Flowers</button>
+  </div>
+  <div id="photoResults" aria-label="Photo results"></div>
+  <div class="photoBar"><span id="photoCredits">COCO 2017 · Hover over a photo for its source and license.</span>
+    <button id="prevPage">Previous</button><button id="nextPage">Next</button></div>
+</dialog>
+<dialog id="speechOptions">
+  <h2>Speech recognition</h2>
+  <label>Offline engine <select id="engine"><option value="vosk">Vosk · live English</option></select></label>
+  <p id="modelInfo">Whisper can refine each phrase after you pause. Audio stays on this PC.</p>
+  <button id="install" type="button">Download Whisper English (199 MB)</button>
+  <p>For Windows voice typing, select Win + H in the bottom bar, then press the Windows key + H. Microsoft processes voice typing online.</p>
+  <label><input type="checkbox" id="techWords" checked> Correct common software terms in context</label>
+  <label><input type="checkbox" id="earlyPhotos"> Preview photos before the transcript is confirmed</label>
+  <h3>Personal corrections</h3>
+  <label for="corrections">Add one replacement per line. Only these rules are saved on this PC.</label>
+  <textarea id="corrections" maxlength="3600" rows="4" placeholder="world skills = WorldSkills&#10;post grass = Postgres"></textarea>
+  <button id="saveSpeech">Done</button>
+</dialog>
+<button id="leave" hidden>Exit &middot; Esc</button>
+<script src="icons.js"></script><script src="brands.js"></script><script src="visuals.js"></script>
+<script src="posters.js"></script><script src="board.js"></script><script src="dictation.js"></script><script src="albums.js"></script><script src="photos.js"></script><script src="scenes.js"></script><script src="microphone.js"></script><script src="live.js?v=mic2"></script>

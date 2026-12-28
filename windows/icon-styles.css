@@ -1,0 +1,66 @@
+/* The icon always has a light support so dark brand marks stay legible. */
+#board .logo[data-icon]{
+ container-type:size;isolation:isolate;background:var(--paper);color:var(--ink);
+ border-radius:1.5vh;overflow:hidden;box-shadow:0 1.5vh 4vh #0002;
+ --shape:50%;--effect:iconBounce;--edge:0 solid transparent;
+}
+#board .logo.full[data-icon]{border-radius:0;box-shadow:none}
+#board .logo[data-tone="0"]{--paper:#ffedc3;--ink:#302318;--spot:#ed7243;--face:900 1em/1.05 "Segoe UI Black",sans-serif;
+ background:radial-gradient(#8c480a22 1px,transparent 1.2px) 0 0/13px 13px,var(--paper)}
+#board .logo[data-tone="1"]{--paper:#122f36;--ink:#f8fcdf;--spot:#88e3b4;--face:italic bold 1em/1.1 Georgia,serif;
+ background:radial-gradient(circle at 30% 10%,#24565b,transparent 70%),var(--paper)}
+#board .logo[data-tone="2"]{--paper:#eff3ff;--ink:#242661;--spot:#9698ff;--face:700 1em/1.1 Consolas,monospace;
+ background:linear-gradient(#41498f10 1px,transparent 1px),linear-gradient(90deg,#41498f10 1px,transparent 1px),var(--paper);background-size:28px 28px}
+#board .logo[data-tone="3"]{--paper:#291734;--ink:#ffedfa;--spot:#ff9ac3;--face:800 1em/1.07 "Segoe UI",sans-serif;
+ background:radial-gradient(ellipse at 80% 95%,#67375a,transparent 63%),var(--paper)}
+#board .logo[data-tone="4"]{--paper:#f0f2d9;--ink:#143533;--spot:#bad958;--face:bold 1em/1.1 Georgia,serif;
+ background:repeating-linear-gradient(130deg,transparent 0 20px,#37532a0a 20px 22px),var(--paper)}
+#board .logo[data-icon] .lg{inset:5%;gap:6cqmin;font-size:min(10cqmin,8cqw);z-index:0}
+#board .logo[data-icon] .lg img{
+ width:48cqmin;height:48cqmin;max-height:none;max-width:none;flex:none;box-sizing:border-box;
+ padding:8cqmin;border-radius:var(--shape);background:#fffef9;border:var(--edge);
+ box-shadow:0 1.7cqmin 3.6cqmin #09142021;animation:var(--effect) .72s cubic-bezier(.17,.82,.22,1) both;
+}
+#board .logo[data-icon] .lg :is(.cap,.word){color:var(--ink);font:var(--face);font-size:var(--label-size,1em);letter-spacing:-.035em;text-wrap:balance;max-width:98%;overflow-wrap:anywhere;animation:iconCaption .46s .18s ease-out both}
+#board .logo[data-icon] .lg::before,#board .logo[data-icon] .lg::after{content:"";position:absolute;background:var(--spot);z-index:-1;pointer-events:none}
+#board .logo[data-icon="0"] .lg::before{width:62cqmin;height:62cqmin;top:-38cqmin;left:-18cqmin;border-radius:50%}
+#board .logo[data-icon="0"] .lg::after{width:49cqmin;height:49cqmin;bottom:-23cqmin;right:-16cqmin;border:6cqmin solid var(--spot);background:none;border-radius:50%}
+#board .logo[data-icon="1"]{--shape:21%;--effect:iconTilt}
+#board .logo[data-icon="1"] .lg img{rotate:-7deg;box-shadow:2cqmin 2cqmin var(--spot)}
+#board .logo[data-icon="1"] .lg::after{bottom:2%;width:12cqw;height:1cqmin}
+#board .logo[data-icon="2"]{--shape:4%;--effect:iconSweep}
+#board .logo[data-icon="2"] .lg::before{inset:26% -10%;transform:skewY(-7deg)}
+#board .logo[data-icon="2"] .lg img{rotate:5deg}
+#board .logo[data-icon="3"]{--shape:50% 50% 5% 5%;--effect:iconRise}
+#board .logo[data-icon="3"] .lg::before{inset:-2%;background:transparent;border:.55cqmin solid var(--spot);border-radius:46cqmin 46cqmin 0 0}
+#board .logo[data-icon="4"]{--effect:iconSpin;--edge:1.35cqmin solid var(--spot)}
+#board .logo[data-icon="4"] .lg::before{inset:3% 0;background:repeating-radial-gradient(circle at center,transparent 0 6cqmin,var(--spot) 6cqmin 6.25cqmin);opacity:.29;mask-image:linear-gradient(black 40%,transparent 84%)}
+#board .logo[data-icon="5"]{--shape:18% 50%;--effect:iconTilt}
+#board .logo[data-icon="5"] .lg::before{inset:-10% 84% -10% -10%;transform:skew(-12deg)}
+#board .logo[data-icon="5"] .lg::after{inset:-10% -10% -10% 84%;transform:skew(-12deg)}
+#board .logo[data-icon="6"]{--shape:14%;--effect:iconSweep}
+#board .logo[data-icon="6"] .lg img{box-shadow:-1.5cqmin 1.5cqmin var(--spot),-3cqmin 3cqmin var(--ink)}
+#board .logo[data-icon="6"] .lg::after{right:0;top:0;width:12cqmin;height:12cqmin;background:radial-gradient(var(--spot) 22%,transparent 25%) 0 0/3cqmin 3cqmin}
+#board .logo[data-icon="7"]{--effect:iconRise}
+#board .logo[data-icon="7"] .lg::before{inset:-10% -10% 56%;border-radius:0 0 55% 55%}
+#board .logo[data-icon="7"] .lg img{border:.8cqmin solid var(--paper)}
+#board .logo[data-icon="8"]{--shape:50% 12% 50% 50%;--effect:iconSpin}
+#board .logo[data-icon="8"] .lg img{box-shadow:0 0 0 1.4cqmin var(--spot)}
+#board .logo[data-icon="8"] .lg::before{width:6cqmin;height:6cqmin;border-radius:50%;left:12%;top:32%;box-shadow:7cqmin -10cqmin 0 -1.5cqmin var(--spot)}
+#board .logo[data-icon="9"]{--shape:2%;--effect:iconBounce}
+#board .logo[data-icon="9"] .lg::before{inset:2% 2% auto;height:1cqmin}
+#board .logo[data-icon="9"] .lg::after{inset:auto 2% 2%;height:1cqmin}
+@container (aspect-ratio > 1.36){
+ #board .logo:is([data-icon="3"],[data-icon="5"],[data-icon="8"],[data-icon="9"]) .lg{flex-direction:row;font-size:8cqmin}
+ #board .logo:is([data-icon="3"],[data-icon="5"],[data-icon="8"],[data-icon="9"]) .lg .cap{max-width:48%;text-align:left}
+ #board .logo[data-icon="3"] .lg::before{border-radius:50cqmin 0 0 50cqmin}
+ #board .logo[data-icon="8"] .lg::before{left:1%}
+ #board .logo[data-icon="9"] .lg{flex-direction:row-reverse}
+}
+@keyframes iconBounce{0%{opacity:0;scale:.36}62%{scale:1.085}84%{scale:.975}}
+@keyframes iconTilt{from{opacity:0;transform:translateY(6vh) rotate(-22deg) scale(.55)}}
+@keyframes iconSweep{from{opacity:0;translate:-20% 0;scale:.75}}
+@keyframes iconRise{from{opacity:0;translate:0 25%;clip-path:inset(0 0 100%)}to{clip-path:inset(0 0 0)}}
+@keyframes iconSpin{from{opacity:0;transform:rotate(40deg) scale(.35)}}
+@keyframes iconCaption{from{opacity:0;transform:translateY(25%)}}
+@media(prefers-reduced-motion:reduce){#board .logo[data-icon] .lg :is(img,.cap,.word){animation:none}}

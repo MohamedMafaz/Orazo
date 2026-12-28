@@ -1,0 +1,99 @@
+/* Dynamic photo compositions */
+.wordscene {
+  --accent:#ffda54;
+  position:absolute;inset:0;isolation:isolate;overflow:hidden;container-type:size;
+  z-index:2;pointer-events:none;visibility:hidden;background:#13251f;color:#fffdf6;
+  transition:opacity 280ms ease;
+}
+.wordscene.aqua{--accent:#85f7df}
+.wordscene.lime{--accent:#d9fd72}
+.wordscene.playing{visibility:visible;animation:revealScene .38s ease-out backwards}
+.wordscene.departing{opacity:0;animation:none}
+.wordscene .landscape{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  animation:sceneDrift 14s ease-out both;
+}
+.wordscene::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,#091612b5 0%,#101a1670 40%,#0d1d1612 78%),
+             linear-gradient(0deg,#14160f54,transparent 43%);
+}
+.spoken{
+  position:absolute;z-index:1;left:6.2%;top:48%;transform:translateY(-50%);
+  font-size:min(8.3cqw,15cqh);white-space:nowrap;text-align:left;
+  text-shadow:0 .035em .15em #0a120f54;
+}
+.spoken .subject{
+  font:900 1.28em/1 'Segoe UI Black','Arial Black',sans-serif;letter-spacing:-.055em;
+  animation:sceneLift .54s cubic-bezier(.16,1,.3,1) .05s backwards;
+}
+.spoken .relation{display:flex;align-items:center;gap:.4em;margin:.38em 0 .3em .08em;
+  font:italic 500 .67em/1.04 Georgia,serif}
+.spoken .action{animation:sceneLift .4s ease-out .2s backwards}
+.spoken .connector{
+  position:relative;display:inline-block;transform:rotate(-6deg);
+  background:var(--accent);color:#162420;box-shadow:0 .055em 0 #10211faf;
+  border-radius:.25em .14em .24em .15em;padding:.02em .32em .12em;
+  font:900 1.12em/1 'Segoe UI Black','Arial Black',sans-serif;letter-spacing:-.05em;
+  text-shadow:none;animation:stampLink .68s cubic-bezier(.25,.77,.24,1) .39s backwards;
+}
+.spoken svg{position:absolute;overflow:visible;stroke:var(--accent);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.spoken .rays{width:.68em;height:.76em;left:100%;top:-.36em;stroke-width:5}
+.spoken .setting{
+  width:max-content;position:relative;
+  font:italic bold 1em/1.12 Georgia,serif;letter-spacing:-.052em;
+  animation:sceneLift .5s cubic-bezier(.16,1,.3,1) .62s backwards;
+}
+.spoken .sweep{width:100%;height:.19em;left:0;top:107%}
+.spoken path{stroke-dasharray:1;animation:drawStroke .42s ease-out .72s backwards}
+.spoken .sweep path{animation-delay:.95s}
+.snapshots{
+  position:absolute;z-index:1;left:74%;top:49%;transform:translate(-50%,-50%);
+  width:min(41cqw,78cqh);aspect-ratio:1.08;
+}
+.snapshot{
+  position:absolute;box-sizing:border-box;
+  padding:1.65%;background:#fffdf5;border-radius:1.2%;
+  box-shadow:0 .45cqh .75cqh #0e160e33,0 2.2cqh 5cqh #0b110f66;
+  animation:jumpShot .72s cubic-bezier(.17,.74,.22,1) backwards;
+  transform:rotate(var(--tilt));transform-origin:50% 76%;
+}
+.snapshot img{display:block;width:100%;height:100%;object-fit:cover;border-radius:.6%}
+.snapshot.upper{--tilt:8deg;right:2%;top:0;width:68%;height:53%;animation-delay:.28s}
+.snapshot.lower{--tilt:-5deg;bottom:0;left:1%;width:80%;height:62%;animation-delay:.08s}
+.single .snapshot.lower{bottom:15%;left:6%;width:88%;height:70%}
+.wordscene:not(.playing) *{animation-play-state:paused}
+#board .tile.on:not(.gfx):not(.logo){animation:photoPop .56s cubic-bezier(.18,.76,.2,1) backwards}
+@keyframes photoPop{0%{scale:.82}64%{scale:1.018}100%{scale:1}}
+@keyframes revealScene{from{opacity:0}}
+@keyframes sceneDrift{from{transform:scale(1.01)}to{transform:scale(1.085)}}
+@keyframes sceneLift{from{opacity:0;transform:translateY(.42em)}}
+@keyframes jumpShot{
+  0%{opacity:0;transform:translateY(18%) rotate(calc(var(--tilt) * 2)) scale(.36)}
+  55%{opacity:1;transform:translateY(-2%) rotate(calc(var(--tilt) * .8)) scale(1.055)}
+  80%{transform:rotate(var(--tilt)) scale(.985)}
+}
+@keyframes stampLink{
+  0%{opacity:0;transform:translateY(.25em) scale(.12) rotate(24deg)}
+  42%{opacity:1;transform:scale(1.23) rotate(-13deg)}
+  68%{transform:scale(.92) rotate(-2deg)}
+  85%{transform:scale(1.035) rotate(-7deg)}
+}
+@keyframes drawStroke{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@container (aspect-ratio < 1.16) {
+  .spoken{font-size:min(13.5cqw,10.1cqh);top:23%;left:9%}
+  .snapshots{top:73%;left:55%;width:min(74cqw,48cqh)}
+}
+@media(prefers-reduced-motion:reduce){
+  #board .wordscene,#board .wordscene *,#board .tile.on:not(.gfx):not(.logo),#board .tile.full.on .fg{animation:none;transition:none}
+}
+
+
+/* Keep faces and signage inside portrait and landscape frames. */
+#board .tile img.fg[src^="local/"],.wordscene .shot[src^="local/"]{object-fit:contain;background:#172523}
+.wordscene:has(.shot[src^="local/"]) .snapshot{background:#f9f6ed}
+.wordscene .landscape[src^="local/"]{object-position:center 37%}
+.wordscene .setting.long-name{width:11.2em;white-space:normal;text-wrap:balance;line-height:1.13}
+#board .tile.full .ph:has(img.fg[src^="local/"])::before{content:"";position:absolute;inset:-10%;background:var(--album-art) center/cover;filter:blur(24px) brightness(.55)}
+#board .tile.full .ph img.fg[src^="local/"]{background:transparent}
+#board .tile.full .pol:has(img.fg[src^="local/"]) .cap{font-size:min(3.8vh,2.85vw)}
