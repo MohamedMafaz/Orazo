@@ -4,7 +4,7 @@
 
 Turn spoken explanations into charts and diagrams, then edit them by voice. After setup, the English speech workflow can run offline.
 
-[Download Windows x64](https://github.com/MohamedMafaz/Orazo/releases/download/v1.0.0/Orazo-Windows-x64.zip) · [Website](https://mohamedmafaz.github.io/Orazo/) · [Windows replay](docs/replay.mp4) · [Benchmarks](benchmarks/README.md)
+[Windows Light (Vosk, 65 MiB)](https://github.com/MohamedMafaz/Orazo/releases/download/v1.0.0/Orazo-Light-x64.zip) · [Website](https://mohamedmafaz.github.io/Orazo/) · [Windows replay](docs/replay.mp4) · [Benchmarks](benchmarks/README.md)
 
 Extract the entire ZIP, then open Orazo.exe. Choose Sample talk to replay the included 20-second recording. Select Start mic to use your own voice. This unsigned prototype includes English Vosk and Whisper Base. Optional web features need internet access.
 
