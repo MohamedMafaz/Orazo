@@ -1,3 +1,5 @@
+![Orazo — Speak it. See it.](Orazo-Cover.png)
+
 # Orazo for Windows
 
 Turn spoken explanations into charts and diagrams, then edit them by voice. After setup, the English speech workflow can run offline.
@@ -15,3 +17,4 @@ On Windows x64 with .NET Framework 4.8 and WebView2, run ` .\windows\build.ps1 `
 Run `node windows/tests.cjs` and `node windows/speech-tests.cjs`. The suites use simulated input. For a classroom exercise, ask students to predict how correcting March from 70 to 80 changes the slope between February and March, then switch the chart to a line to check their prediction.
 
 [Devpost project](https://devpost.com/software/orazo)
+
